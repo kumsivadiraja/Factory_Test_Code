@@ -1,0 +1,14 @@
+{'value': 'CMDls /emmc/~books: 
+ls /emmc/~books\n
+/emmc/~books/._Dewey/\n
+/emmc/~books/._QSG3/\n
+/emmc/~books/Dewey/\n
+/emmc/~books/QSG3/\n6148     
+/emmc/~books/.DS_Store\n4096     
+/emmc/~books/._.DS_Store\n4096     
+/emmc/~books/._Dewey.tar\n4096     
+/emmc/~books/._QSG3.tar\n1743872  
+/emmc/~books/Dewey.tar\n33051136 
+/emmc/~books/QSG3.tar
+\nwand>\nwand>\nFound: /emmc/~books/._Dewey\nFound: /emmc/~books/._Dewey.tar\nFound: 
+/emmc/~books/Dewey.tar'

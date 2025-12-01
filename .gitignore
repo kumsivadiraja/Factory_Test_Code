@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test results and logs
+test_results/
+*.log
+
+# Local config (may contain sensitive data)
+*.local.ini
+*.local.yaml
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Screenshots and temp files
+*.png
+*.tmp
+
+
+

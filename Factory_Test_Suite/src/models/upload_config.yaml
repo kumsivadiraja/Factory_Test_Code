@@ -1,0 +1,10 @@
+---
+tested_by: Karthik
+base_url: http://your-api-server.com/
+api_key: your_api_key_here
+factory: YourFactory
+location: YourLocation
+hw_rev: 6.2.0
+fw_rev: 4.46.7-4wand3
+test_rev: 4.46.7-4wand3test
+

@@ -1,0 +1,229 @@
+[
+  {
+    "name": "initialize_pcba_hardware",
+    "description": "Initialize hardware connection for all test Hardware"
+  },
+   {
+    "name": "initialize_hardware",
+    "station": "PCBA FT02",
+    "url": "10.33.20.134",
+    "port":"8033",
+     "mes_enable":true,
+    "db_enable": true,
+    "db_label": "PCBA", 
+    "_comment":"OQC,oqc,pcba,acoustic,camera,smiley",
+    "description": "Initialize hardware connection"
+  },
+  {
+    "name": "read_voltage",
+    "description": "V1p8 Voltage Test",
+    "voltage_name": "V1p8",
+    "limits": {
+      "voltages": {
+        "V1p8": { "min": 1.62, "max": 1.98 }
+      }
+    }
+  },
+  {
+    "name": "read_voltage",
+    "description": "V4p5 Voltage Test",
+    "voltage_name": "V4p5",
+    "limits": {
+      "voltages": {
+        "V4p5": { "min": 4.05, "max": 4.95 }
+      }
+    }
+  },
+  {
+    "name": "read_voltage",
+    "description": "V3V3 Voltage Test",
+    "voltage_name": "V3V3",
+    "limits": {
+      "voltages": {
+        "V3V3": { "min": 2.97, "max": 3.63 }
+      }
+    }
+  },
+  {
+    "name": "read_voltage",
+    "description": "V1p5 Voltage Test",
+    "voltage_name": "V1p5",
+    "limits": {
+      "voltages": {
+        "V1p5": { "min": 1.45, "max": 1.68 }
+      }
+    }
+  },
+  {
+    "name": "read_voltage",
+    "description": "V2p7 Voltage Test",
+    "voltage_name": "V2p7",
+    "limits": {
+      "voltages": {
+        "V2p7": { "min": 2.43, "max": 2.97 }
+      }
+    }
+  },
+ 
+  {
+    "name": "battery_percentage",
+    "description": "Battery Level Test",
+    "limits": {
+      "LSL": 30,
+      "USL": 100
+    },
+    "operator": ">="
+  },
+  {
+    "name": "battery_voltage",
+    "description": "Battery Voltage Test",
+    "limits": {
+      "LSL": 3.5,
+      "USL": 4.8
+    },
+    "operator": "between"
+  },
+  {
+    "name": "firmware_version",
+    "description": "Firmware Version Test",
+    "limits": {
+     "Firmware_Version": "4.48.6",
+     "Test_Version": "4.48.6-test *",
+      "Hardware_Version": "6.3.0"
+    }
+
+  },
+  {
+    "name": "i2c_scan",
+    "command": "i2c scan",
+    "description": "I2C Device Detection",
+    "expected_value": ["0x8", "0x1A", "0x33", "0x3C", "0x43", "0x47", "0x55"]
+  },
+   {
+    "name": "emmc_check",
+    "description": "eMMC Check",
+    "commands": {
+    "emmc_commands": "ls /emmc/~books"
+  },
+  "limits": {
+  "emmc_limits": [
+    "/emmc/books/._Dewey",
+    "/emmc/books/._Dewey.tar",
+    "/emmc/books/Dewey.tar"
+   
+  ]
+  }
+  },
+  {
+    "name": "dynamic_command",
+    "command": "sha1 /emmc/books/Dewey.tar",
+    "description": "EMMC2",
+    "manual_verification": false,
+    "regex_pattern": "SHA-1 hash: 2add4a020c22e0a7c4b05d4de35210b8f60eb4bd",
+    "operator": "=="
+    
+  },
+  {
+    "name": "dynamic_command",
+    "command": "cat /emmc/global/book.meta ?",
+    "description": "EMMC3",
+    "manual_verification": false,
+    "regex_pattern": "46",
+    "operator": "=="
+    
+  },
+  {
+    "name": "dynamic_command",
+    "command": "cradlestat",
+    "description": "Cradle State Verification",
+    "manual_verification": false,
+    "regex_pattern": "Yes",
+    "operator": "=="
+    
+  },
+  {
+    "name": "measure_currents",
+    "description": "Standby Current Test",
+    "current_type": "standby",
+    "limits": {
+      "standby_current": { "min": 0.1, "max": 0.5}
+    }
+  },
+{
+    "name": "led_sequence_auto",
+    "description": "LED sequence auto test",
+    "limits": {
+      "led_1": { "R": 100, "G": 100, "B": 100 },
+      "led_2": { "R": 100, "G": 100, "B": 100 },
+      "led_3": { "R": 100, "G": 100, "B": 100 },
+      "led_4": { "R": 0, "G": 200, "B": 0 },
+      "led_5": { "R": 200, "G": 0, "B": 0 }
+    }
+  },
+  {
+    "name": "command_verification",
+    "description": "Button Press Test - Big Button",
+    "command": "bbutton",
+    "expected_string": "Big button press",
+    "verification_instructions": "Please press Big Button on the device and hold it for a moment.\n\nThe system will automatically check for the button press signal.",
+    "verification_question": "Are you ready to press Big Button?",
+    "timeout": 20
+  },
+  {
+    "name": "command_verification",
+    "description": "Small Press Test - Small Button",
+    "command": "sbutton",
+    "expected_string": "Small button press",
+    "verification_instructions": "Please press Small Button on the device and hold it for a moment.\n\nThe system will automatically check for the button press signal.",
+    "verification_question": "Are you ready to press Small Button?",
+    "timeout": 20
+  },
+  {
+    "name": "command_verification",
+    "description": "Volume Press Test - Small Button",
+    "command": "vbutton",
+    "expected_string": "Volume button press",
+    "verification_instructions": "Please press Volume Button on the device and hold it for a moment.\n\nThe system will automatically check for the button press signal.",
+    "verification_question": "Are you ready to press Volume Button?",
+    "timeout": 20
+  },
+  {
+    "name": "command_verification",
+    "description": "Power Button Test - Small Button",
+    "command": "pbutton",
+    "expected_string": "Power button press",
+    "verification_instructions": "Please press Power Button on the device and hold it for a moment.\n\nThe system will automatically check for the button press signal.",
+    "verification_question": "Are you ready to press Power Button?",
+    "timeout": 20
+  },
+   {
+    "name": "measure_audio",
+    "description": "Measure headphone Audio",
+    "audio_type": "headphone",
+    "limits": {
+      "speaker": { "min": 0.01, "max": 1.0 }
+    }
+  },
+{
+  "name": "usb_host",
+  "description": "Verify USB host functionality",
+  "limits": {
+    "voltages": {
+      "min": 2,
+      "max": 5.2
+    }
+  }
+},
+
+   
+
+   {
+    "name": "measure_currents",
+    "description": "Sleep Current Test",
+    "current_type": "sleep",
+    "limits": {
+      "sleep_current": { "min": 0.00001, "max": 0.0005 }
+    }
+  },
+  "cleanup"
+]
